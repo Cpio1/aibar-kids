@@ -104,6 +104,26 @@ PDF-файлы кладите в `public/documents/`. Ссылки без `https
 
 Проект не привязан к Vercel или GitHub Pages — это обычные статические файлы.
 
+## GitHub Pages
+
+Сайт публикуется автоматически по адресу **https://cpio1.github.io/aibar-kids/**.
+
+- Workflow: `.github/workflows/deploy.yml` — запускается при push в `main` и вручную
+  (Actions → Deploy to GitHub Pages → Run workflow). Сборка: `npm ci` → `npm run build` →
+  `out/.nojekyll` → `upload-pages-artifact` → `deploy-pages`.
+- **Один раз** в репозитории: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+- Префикс `/aibar-kids` задаётся переменной `NEXT_PUBLIC_BASE_PATH`; в Actions она берётся
+  автоматически из `actions/configure-pages`. Локальные файлы из `public/` (фото, PDF, иконки)
+  оборачиваются в `withBasePath()` из `src/lib/asset.ts` — используйте её для новых `<img src="/...">`.
+- Проверить сборку для Pages локально:
+  ```bash
+  npm run build:gh-pages     # сборка с префиксом /aibar-kids
+  npm run preview:gh-pages   # http://localhost:4174/aibar-kids/
+  ```
+- Обычный `npm run build` (без переменной) собирает сайт для корня домена —
+  для собственного домена или хостинга в Казахстане ничего менять не нужно. При подключении
+  собственного домена к GitHub Pages префикс исчезнет автоматически.
+
 ## Тема и доступность
 
 - Тёмная тема отключена: `color-scheme: light`, `dark:`-варианты Tailwind заблокированы.

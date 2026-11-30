@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { PhotoPlaceholder } from "@/components/sections/Hero";
 import type { GalleryItem } from "./types";
+import { srcSetWithBasePath, withBasePath } from "@/lib/asset";
 
 type Props = { items: GalleryItem[]; index: number | null; onClose: () => void; onIndex: (i: number) => void };
 
@@ -111,8 +112,8 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                 {item.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={item.photo.src}
-                    srcSet={item.photo.srcSet ?? undefined}
+                    src={withBasePath(item.photo.src)}
+                    srcSet={srcSetWithBasePath(item.photo.srcSet)}
                     sizes="100vw"
                     alt={item.alt}
                     width={item.photo.width ?? undefined}

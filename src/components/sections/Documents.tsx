@@ -10,6 +10,7 @@ import { fadeUp, popIn, stagger } from "@/components/ui/motion";
 import { SHAPE_SOFT } from "@/lib/shapes";
 import { Cloud, Pencil, Sparkle, Star } from "@/components/decor/Decor";
 import { Wave } from "@/components/decor/Wave";
+import { withBasePath } from "@/lib/asset";
 
 const SOURCE: Record<DocumentSource, { Icon: LucideIcon; bg: string; fg: string }> = {
   pdf: { Icon: FileText, bg: "#FFE8E2", fg: "#B8432C" },
@@ -59,7 +60,7 @@ export function Documents() {
                 return (
                   <m.li key={doc.url} variants={popIn}>
                     <a
-                      href={doc.url}
+                      href={withBasePath(doc.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="focus-ring group flex min-h-20 items-center gap-4 bg-cream p-4 ring-1 ring-ink/5 transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(41,48,68,.3)]"

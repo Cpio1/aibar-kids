@@ -9,6 +9,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/build-gallery.mjs",
     "build": "next build",
+    "build:gh-pages": "node scripts/build-gallery.mjs && NEXT_PUBLIC_BASE_PATH=/aibar-kids NEXT_PUBLIC_SITE_URL=https://cpio1.github.io next build && touch out/.nojekyll",
+    "preview:gh-pages": "node scripts/preview-gh-pages.mjs",
     "preview": "npx --yes serve out -l 4173",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"

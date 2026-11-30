@@ -12,6 +12,7 @@ import { popIn, stagger } from "@/components/ui/motion";
 import { PhotoPlaceholder } from "./Hero";
 import { Cloud, Sparkle, Spiral, Star } from "@/components/decor/Decor";
 import { Wave } from "@/components/decor/Wave";
+import { srcSetWithBasePath, withBasePath } from "@/lib/asset";
 
 const PLACEHOLDER_COUNT = 6;
 const VISIBLE = 6;
@@ -169,8 +170,8 @@ function Tile({
         {item.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.photo.thumb}
-            srcSet={item.photo.srcSet ?? undefined}
+            src={withBasePath(item.photo.thumb)}
+            srcSet={srcSetWithBasePath(item.photo.srcSet)}
             sizes={compact ? "50vw" : "(min-width: 1024px) 34vw, 50vw"}
             alt={item.alt}
             width={item.photo.width ?? undefined}

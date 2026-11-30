@@ -4,6 +4,7 @@ import "@fontsource-variable/nunito/wght.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { site } from "@/config/site";
+import { withBasePath } from "@/lib/asset";
 
 const title = "«Айбар» бөбекжай балабақшасы — Детский сад «Айбар»";
 const description =
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: "Айбар",
-  alternates: { canonical: "/" },
+  alternates: { canonical: withBasePath("/") },
   openGraph: {
     type: "website",
     locale: "kk_KZ",
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
     siteName: "«Айбар» бөбекжай балабақшасы",
     title,
     description,
-    url: "/",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "«Айбар» бөбекжай балабақшасы" }],
+    url: withBasePath("/"),
+    images: [{ url: withBasePath("/og-image.png"), width: 1200, height: 630, alt: "«Айбар» бөбекжай балабақшасы" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title, description, images: [withBasePath("/og-image.png")] },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: withBasePath("/favicon.svg"), type: "image/svg+xml" }, { url: withBasePath("/favicon-32.png"), sizes: "32x32", type: "image/png" }],
+    apple: [{ url: withBasePath("/apple-touch-icon.png"), sizes: "180x180" }],
   },
   formatDetection: { telephone: true },
   robots: { index: true, follow: true },

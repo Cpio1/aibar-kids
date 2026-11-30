@@ -11,6 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { ease, fadeUp, popIn, stagger } from "@/components/ui/motion";
 import { Cloud, Dots, PaperPlane, Pencil, Rainbow, Sparkle, Spiral, Star, Sun, Drop } from "@/components/decor/Decor";
 import { Wave } from "@/components/decor/Wave";
+import { withBasePath } from "@/lib/asset";
 
 const FACTS = [
   { key: "groups", Icon: UsersRound, bg: "#E4F5FB", fg: "#1C6E91", radius: "46% 54% 52% 48% / 58% 44% 56% 42%", rot: -2 },
@@ -155,7 +156,7 @@ function HeroPhoto() {
       >
         {site.heroPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={site.heroPhoto} alt={t.hero.photoAlt} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
+          <img src={withBasePath(site.heroPhoto)} alt={t.hero.photoAlt} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
         ) : (
           <PhotoPlaceholder label={t.hero.photoPlaceholder} />
         )}
