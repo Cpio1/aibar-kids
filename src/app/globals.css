@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Тёмная тема отключена: dark-вариант привязан к несуществующему классу. */
+@custom-variant dark (&:where(.__dark-mode-disabled, .__dark-mode-disabled *));
+
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  --color-sun: #ffbd59;
+  --color-sun-soft: #fff1da;
+  --color-sun-deep: #8a4e00;
+  --color-grape: #8278df;
+  --color-grape-soft: #eceafb;
+  --color-grape-deep: #4b40b5;
+  --color-sky: #79cbea;
+  --color-sky-soft: #e4f5fb;
+  --color-sky-deep: #1c6e91;
+  --color-coral: #ff927c;
+  --color-coral-soft: #ffe8e2;
+  --color-coral-deep: #b8432c;
+  --color-cream: #fffcf4;
+  --color-ink: #293044;
+  --color-ink-soft: #4f566b;
+  --color-wa: #128c4a;
+
+  --animate-none: none;
+}
+
+:root {
+  color-scheme: light only;
+  --header-h: 64px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+html {
+  color-scheme: light only;
+  background: #fffcf4;
+  color: #293044;
+  /* Секция открывается точно под фиксированной шапкой */
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: #fffcf4;
+  color: #293044;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-width: 320px;
+}
+
+/* Каждая секция — якорь. scroll-margin-top дублирует отступ для
+   браузеров, где scroll-padding не применяется к :target. */
+section[id] {
+  scroll-margin-top: 0px;
+}
+@supports not (scroll-padding-top: 1px) {
+  section[id] {
+    scroll-margin-top: var(--header-h);
+  }
+}
+
+/* Никакого глобального uppercase — казахские буквы сохраняют регистр. */
+* {
+  text-transform: none;
+}
+
+::selection {
+  background: #ffbd59;
+  color: #293044;
+}
+
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #4b40b5;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* Секции на компьютере помещаются в один экран под шапкой */
+.screen-section {
+  min-height: auto;
+}
+@media (min-width: 1024px) {
+  .screen-section {
+    min-height: calc(100svh - var(--header-h));
+  }
+}
+
+/* ——— Фигурные рамки для фотографий (CSS mask) ——— */
+.frame-blob,
+.frame-arch,
+.frame-cloud,
+.frame-pebble,
+.frame-leaf,
+.frame-egg {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.frame-blob {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M54 2C79 4 99 23 98 51 97 79 76 99 48 98 21 97 2 77 3 49 4 22 27 0 54 2Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M54 2C79 4 99 23 98 51 97 79 76 99 48 98 21 97 2 77 3 49 4 22 27 0 54 2Z'/%3E%3C/svg%3E");
+}
+.frame-arch {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M9 100C4 100 0 96 0 91V46C0 19 22 0 50 0s50 19 50 46v45c0 5-4 9-9 9H9Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M9 100C4 100 0 96 0 91V46C0 19 22 0 50 0s50 19 50 46v45c0 5-4 9-9 9H9Z'/%3E%3C/svg%3E");
+}
+.frame-cloud {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M22 97C9 97 1 88 2 76c1-9 7-15 14-16C13 46 22 33 36 33c3-15 15-27 31-26 15 1 26 14 26 29 5 4 7 10 6 17 4 5 2 40-2 40-23 4-52 4-75 4Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M22 97C9 97 1 88 2 76c1-9 7-15 14-16C13 46 22 33 36 33c3-15 15-27 31-26 15 1 26 14 26 29 5 4 7 10 6 17 4 5 2 40-2 40-23 4-52 4-75 4Z'/%3E%3C/svg%3E");
+}
+.frame-pebble {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M12 5C35-1 70 1 90 8c9 4 10 22 8 47-2 25 0 37-12 41-24 6-52 3-74-2C2 91 1 75 2 50 3 25 3 9 12 5Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M12 5C35-1 70 1 90 8c9 4 10 22 8 47-2 25 0 37-12 41-24 6-52 3-74-2C2 91 1 75 2 50 3 25 3 9 12 5Z'/%3E%3C/svg%3E");
+}
+.frame-leaf {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 0h62c4 0 8 4 8 8v62c0 17-13 30-30 30H8c-4 0-8-4-8-8V30C0 13 13 0 30 0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 0h62c4 0 8 4 8 8v62c0 17-13 30-30 30H8c-4 0-8-4-8-8V30C0 13 13 0 30 0Z'/%3E%3C/svg%3E");
+}
+.frame-egg {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 1c26 0 47 26 48 54 1 27-20 44-48 44S1 82 2 55C3 27 24 1 50 1Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 1c26 0 47 26 48 54 1 27-20 44-48 44S1 82 2 55C3 27 24 1 50 1Z'/%3E%3C/svg%3E");
+}
+
+/* Бумажная «клетка» для фонов */
+.paper-dots {
+  background-image: radial-gradient(rgba(130, 120, 223, 0.14) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+/* ——— Декоративные анимации (только transform/opacity) ——— */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(28px, -4px, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(4deg); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.72) rotate(18deg); opacity: 0.65; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+.anim-drift { animation: drift 22s ease-in-out infinite; will-change: transform; }
+.anim-bob { animation: bob 5.5s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
+.anim-spin { animation: spin 60s linear infinite; transform-origin: center; }
+.anim-sway { animation: sway 6s ease-in-out infinite; transform-origin: 50% 90%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift, .anim-bob, .anim-twinkle, .anim-spin, .anim-sway {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ——— Hero: разные композиции для телефона и компьютера ——— */
+.hero-grid {
+  display: grid;
+  grid-template-areas: "a" "p" "b";
+  row-gap: 1.25rem;
+}
+.hero-a { grid-area: a; }
+.hero-p { grid-area: p; }
+.hero-b { grid-area: b; }
+.hero-photo { width: min(84vw, 360px); }
+@media (min-width: 1024px) {
+  .hero-screen { min-height: calc(100svh - var(--header-h) - 56px); }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas: "a p" "b p";
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    row-gap: 0;
+    align-items: center;
+  }
+  .hero-a { align-self: end; }
+  .hero-b { align-self: start; margin-top: 1.25rem; }
+  .hero-photo { width: min(100%, calc((100svh - var(--header-h)) * 0.72), 580px); }
+}

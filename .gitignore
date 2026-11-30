@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*.local
+# генерируется скриптом scripts/build-gallery.mjs
+public/images/gallery/_optimized/
