@@ -4,9 +4,8 @@ import { AnimatePresence, m } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { PhotoPlaceholder } from "@/components/sections/Hero";
 import type { GalleryItem } from "./types";
-import { srcSetWithBasePath, withBasePath } from "@/lib/asset";
+import { Photo } from "./Photo";
 
 type Props = { items: GalleryItem[]; index: number | null; onClose: () => void; onIndex: (i: number) => void };
 
@@ -61,6 +60,12 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
   };
 
   const item = index !== null ? items[index] : null;
+  const neighbours = index !== null && count > 1 ? [items[(index + 1) % count], items[(index - 1 + count) % count]] : [];
+  const jump = (i: number) => {
+    if (index === null || i === index) return;
+    setDir(i > index ? 1 : -1);
+    onIndex(i);
+  };
 
   return (
     <AnimatePresence>
@@ -93,7 +98,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
             </button>
           </div>
 
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 py-3 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
+          <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-3 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <m.figure
                 key={item.id}
@@ -107,25 +112,22 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                 animate="center"
                 exit="exit"
                 transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                className="flex h-full max-h-full w-full max-w-5xl items-center justify-center"
+                className="flex h-full max-h-full w-full max-w-6xl flex-col items-center justify-center gap-3"
+                onClick={(e) => e.target === e.currentTarget && onClose()}
               >
-                {item.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={withBasePath(item.photo.src)}
-                    srcSet={srcSetWithBasePath(item.photo.srcSet)}
-                    sizes="100vw"
-                    alt={item.alt}
-                    width={item.photo.width ?? undefined}
-                    height={item.photo.height ?? undefined}
-                    decoding="async"
-                    className="max-h-[calc(100dvh-140px)] w-auto max-w-full rounded-[28px] object-contain shadow-2xl"
-                  />
-                ) : (
-                  <div className="aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-[36px]">
-                    <PhotoPlaceholder label={item.alt} />
-                  </div>
-                )}
+                {/* object-contain: фото целиком, без обрезки и растяжения */}
+                <Photo
+                  photo={item.photo}
+                  variant="full"
+                  alt={item.alt}
+                  sizes="(min-width: 1024px) 80vw, 100vw"
+                  loading="eager"
+                  className="block h-auto w-auto max-w-full rounded-[22px] object-contain shadow-2xl sm:rounded-[28px]"
+                  style={{ maxHeight: "calc(100% - 3rem)" }}
+                />
+                <figcaption className="max-w-full shrink-0 truncate rounded-full bg-white/10 px-4 py-1.5 text-center text-sm font-extrabold text-white sm:text-base">
+                  {item.alt}
+                </figcaption>
               </m.figure>
             </AnimatePresence>
 
@@ -150,6 +152,33 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
               </>
             ) : null}
           </div>
+
+          {/* предзагрузка соседних фото — переключение без задержки */}
+          <div aria-hidden className="hidden">
+            {neighbours.map((n) => (
+              <Photo key={n.id} photo={n.photo} variant="full" alt="" sizes="(min-width: 1024px) 80vw, 100vw" loading="eager" />
+            ))}
+          </div>
+
+          {/* Desktop/tablet: миниатюры для быстрого переключения */}
+          {count > 1 ? (
+            <ol className="mx-auto hidden max-w-full gap-2 overflow-x-auto px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-1 sm:flex">
+              {items.map((it, i) => (
+                <li key={it.id} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => jump(i)}
+                    aria-label={`${i + 1} ${t.gallery.of} ${count}: ${it.alt}`}
+                    aria-current={i === index ? "true" : undefined}
+                    className={`focus-ring block h-14 overflow-hidden rounded-xl ring-2 transition ${i === index ? "opacity-100 ring-sun" : "opacity-55 ring-transparent hover:opacity-90"}`}
+                    style={{ aspectRatio: it.photo.width && it.photo.height ? it.photo.width / it.photo.height : 4 / 3 }}
+                  >
+                    <Photo photo={it.photo} alt="" sizes="120px" className="h-full w-full object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          ) : null}
 
           {/* Mobile: кнопки внизу — в зоне большого пальца */}
           {count > 1 ? (

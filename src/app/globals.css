@@ -103,6 +103,7 @@ button:focus-visible {
 }
 
 /* ——— Фигурные рамки для фотографий (CSS mask) ——— */
+.frame-soft,
 .frame-blob,
 .frame-arch,
 .frame-cloud,
@@ -141,6 +142,12 @@ button:focus-visible {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 1c26 0 47 26 48 54 1 27-20 44-48 44S1 82 2 55C3 27 24 1 50 1Z'/%3E%3C/svg%3E");
 }
 
+/* Мягкая «подушка»: почти прямоугольная, углы срезаются минимально — для фото */
+.frame-soft {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M9 2C34 0 66 0 91 2c5 0 7 3 7 8 1 27 1 53 0 80 0 5-2 7-7 8-25 2-57 2-82 0-5-1-7-3-7-8C1 63 1 37 2 10c0-5 2-8 7-8Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M9 2C34 0 66 0 91 2c5 0 7 3 7 8 1 27 1 53 0 80 0 5-2 7-7 8-25 2-57 2-82 0-5-1-7-3-7-8C1 63 1 37 2 10c0-5 2-8 7-8Z'/%3E%3C/svg%3E");
+}
+
 /* Бумажная «клетка» для фонов */
 .paper-dots {
   background-image: radial-gradient(rgba(130, 120, 223, 0.14) 1.2px, transparent 1.3px);
@@ -172,9 +179,13 @@ button:focus-visible {
 .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
 .anim-spin { animation: spin 60s linear infinite; transform-origin: center; }
 .anim-sway { animation: sway 6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes dash-march {
+  to { stroke-dashoffset: -260; }
+}
+.anim-dash { animation: dash-march 24s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-drift, .anim-bob, .anim-twinkle, .anim-spin, .anim-sway {
+  .anim-drift, .anim-bob, .anim-twinkle, .anim-spin, .anim-sway, .anim-dash {
     animation: none !important;
   }
   *, *::before, *::after {
@@ -192,7 +203,8 @@ button:focus-visible {
 .hero-a { grid-area: a; }
 .hero-p { grid-area: p; }
 .hero-b { grid-area: b; }
-.hero-photo { width: min(84vw, 360px); }
+/* фото фасада — горизонтальное (4:3), поэтому рамка шире, чем выше */
+.hero-photo { width: min(88vw, 460px); }
 @media (min-width: 1024px) {
   .hero-screen { min-height: calc(100svh - var(--header-h) - 56px); }
   .hero-grid {
@@ -204,5 +216,5 @@ button:focus-visible {
   }
   .hero-a { align-self: end; }
   .hero-b { align-self: start; margin-top: 1.25rem; }
-  .hero-photo { width: min(100%, calc((100svh - var(--header-h)) * 0.72), 580px); }
+  .hero-photo { width: min(100%, calc((100svh - var(--header-h)) * 0.86), 640px); }
 }

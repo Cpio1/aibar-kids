@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "file": "01-facade.jpeg",
+    "src": "/images/gallery/_optimized/01-01-facade-1440.webp",
+    "thumb": "/images/gallery/_optimized/01-01-facade-480.webp",
+    "srcSet": "/images/gallery/_optimized/01-01-facade-480.webp 480w, /images/gallery/_optimized/01-01-facade-960.webp 960w, /images/gallery/_optimized/01-01-facade-1440.webp 1440w",
+    "width": 1600,
+    "height": 900,
+    "alt": {
+      "kz": "«Айбар» балабақшасының ғимараты",
+      "ru": "Здание детского сада «Айбар»"
+    }
+  },
+  {
+    "file": "02-yard.jpeg",
+    "src": "/images/gallery/_optimized/02-02-yard-1091.webp",
+    "thumb": "/images/gallery/_optimized/02-02-yard-480.webp",
+    "srcSet": "/images/gallery/_optimized/02-02-yard-480.webp 480w, /images/gallery/_optimized/02-02-yard-960.webp 960w, /images/gallery/_optimized/02-02-yard-1091.webp 1091w",
+    "width": 1091,
+    "height": 1441,
+    "alt": {
+      "kz": "Аулалағы ойын алаңы",
+      "ru": "Игровая площадка во дворе"
+    }
+  },
+  {
+    "file": "03-national-values.jpeg",
+    "src": "/images/gallery/_optimized/03-03-national-values-1434.webp",
+    "thumb": "/images/gallery/_optimized/03-03-national-values-480.webp",
+    "srcSet": "/images/gallery/_optimized/03-03-national-values-480.webp 480w, /images/gallery/_optimized/03-03-national-values-960.webp 960w, /images/gallery/_optimized/03-03-national-values-1434.webp 1434w",
+    "width": 1434,
+    "height": 1097,
+    "alt": {
+      "kz": "«Ұлттық құндылықтар» бұрышы",
+      "ru": "Уголок «Национальные ценности»"
+    }
+  },
+  {
+    "file": "04-playroom.jpeg",
+    "src": "/images/gallery/_optimized/04-04-playroom-1192.webp",
+    "thumb": "/images/gallery/_optimized/04-04-playroom-480.webp",
+    "srcSet": "/images/gallery/_optimized/04-04-playroom-480.webp 480w, /images/gallery/_optimized/04-04-playroom-960.webp 960w, /images/gallery/_optimized/04-04-playroom-1192.webp 1192w",
+    "width": 1192,
+    "height": 1320,
+    "alt": {
+      "kz": "Ойын бөлмесі: конструктор құрастырамыз",
+      "ru": "Игровая: строим из конструктора"
+    }
+  },
+  {
+    "file": "05-salt-room.jpeg",
+    "src": "/images/gallery/_optimized/05-05-salt-room-1104.webp",
+    "thumb": "/images/gallery/_optimized/05-05-salt-room-480.webp",
+    "srcSet": "/images/gallery/_optimized/05-05-salt-room-480.webp 480w, /images/gallery/_optimized/05-05-salt-room-960.webp 960w, /images/gallery/_optimized/05-05-salt-room-1104.webp 1104w",
+    "width": 1104,
+    "height": 1425,
+    "alt": {
+      "kz": "Тұзды шахта",
+      "ru": "Соляная комната"
+    }
+  },
+  {
+    "file": "06-bedroom.jpeg",
+    "src": "/images/gallery/_optimized/06-06-bedroom-1440.webp",
+    "thumb": "/images/gallery/_optimized/06-06-bedroom-480.webp",
+    "srcSet": "/images/gallery/_optimized/06-06-bedroom-480.webp 480w, /images/gallery/_optimized/06-06-bedroom-960.webp 960w, /images/gallery/_optimized/06-06-bedroom-1440.webp 1440w",
+    "width": 1448,
+    "height": 1086,
+    "alt": {
+      "kz": "Ұйықтайтын бөлме",
+      "ru": "Спальня"
+    }
+  },
+  {
+    "file": "07-concert.jpeg",
+    "src": "/images/gallery/_optimized/07-07-concert-1086.webp",
+    "thumb": "/images/gallery/_optimized/07-07-concert-480.webp",
+    "srcSet": "/images/gallery/_optimized/07-07-concert-480.webp 480w, /images/gallery/_optimized/07-07-concert-960.webp 960w, /images/gallery/_optimized/07-07-concert-1086.webp 1086w",
+    "width": 1086,
+    "height": 1448,
+    "alt": {
+      "kz": "Мерекелік кеш",
+      "ru": "Праздничный утренник"
+    }
+  }
+]

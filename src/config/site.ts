@@ -22,10 +22,11 @@ export const site = {
    */
   mapEmbedUrl: "",
   /**
-   * Фото для главного экрана. Положите файл в public/images/hero/
-   * и укажите путь, например "/images/hero/hero.jpg". Пусто — показывается заглушка.
+   * Фото для главного экрана и раздела «О нас» — имя файла из public/images/gallery/.
+   * Оптимизированные копии (WebP) создаёт scripts/build-gallery.mjs.
    */
-  heroPhoto: "",
+  heroPhoto: "01-facade.jpeg",
+  aboutPhoto: "04-playroom.jpeg",
   /** Адрес сайта после подключения домена (нужен для Open Graph). */
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 } as const;

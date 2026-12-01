@@ -10,6 +10,11 @@ import { fadeUp, popIn, stagger } from "@/components/ui/motion";
 import { SHAPE_BLOB, SHAPE_CLOUD, SHAPE_DAISY, SHAPE_FLOWER } from "@/lib/shapes";
 import { Cloud, Dots, Pencil, Rainbow, Sparkle, Spiral, Star } from "@/components/decor/Decor";
 import { Wave } from "@/components/decor/Wave";
+import { site } from "@/config/site";
+import { findGalleryPhoto, photoAspect } from "@/data/gallery";
+import { FramedPhoto } from "@/components/gallery/FramedPhoto";
+
+const aboutPhoto = findGalleryPhoto(site.aboutPhoto);
 
 type ThemeKey = keyof Dictionary["about"]["themes"];
 
@@ -20,16 +25,17 @@ const THEMES: { key: ThemeKey; Icon: LucideIcon; shape: string; bg: string; fg: 
   { key: "world", Icon: Earth, shape: SHAPE_DAISY, bg: "#ECEAFB", fg: "#4B40B5" },
 ];
 
-/** Позиции «созвездия» на компьютере (в % от контейнера) */
+/** Позиции «созвездия» на компьютере: темы вокруг фото (в % от контейнера) */
 const DESKTOP_POS = [
-  { left: "4%", top: "8%", size: "clamp(150px,13vw,190px)", delay: 0 },
-  { left: "54%", top: "0%", size: "clamp(160px,14vw,205px)", delay: 0.8 },
-  { left: "12%", top: "54%", size: "clamp(160px,14vw,200px)", delay: 1.6 },
-  { left: "60%", top: "50%", size: "clamp(150px,13vw,190px)", delay: 2.4 },
+  { left: "-5%", top: "-2%", size: "clamp(112px,9.5vw,140px)", delay: 0 },
+  { right: "-4%", top: "4%", size: "clamp(118px,10vw,148px)", delay: 0.8 },
+  { left: "-4%", bottom: "-3%", size: "clamp(118px,10vw,148px)", delay: 1.6 },
+  { right: "-5%", bottom: "0%", size: "clamp(112px,9.5vw,140px)", delay: 2.4 },
 ];
 
 export function About() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const photoAlt = aboutPhoto ? aboutPhoto.alt?.[lang] || t.about.title : "";
 
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-clip bg-white">
@@ -67,13 +73,13 @@ export function About() {
           </m.div>
         </div>
 
-        {/* Desktop: асимметричное «созвездие» тем */}
+        {/* Desktop: фото в центре, темы — «созвездием» вокруг него */}
         <m.ul
           variants={stagger(0.12, 0.1)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="relative hidden h-[clamp(400px,calc(100svh-var(--header-h)-120px),540px)] lg:block"
+          className="relative hidden h-[clamp(420px,calc(100svh-var(--header-h)-110px),580px)] lg:block"
         >
           <svg aria-hidden viewBox="0 0 400 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
             <path
@@ -87,20 +93,47 @@ export function About() {
               vectorEffect="non-scaling-stroke"
             />
           </svg>
-          <Rainbow className="absolute left-[40%] top-[40%] w-24" anim="bob" duration={7} />
-          <Spiral className="absolute right-[2%] top-[36%] w-10" anim="spin" duration={26} color="#FFBD59" />
-          <Dots className="absolute bottom-[2%] left-[44%] w-14" color="#79CBEA" />
-          {THEMES.map((theme, i) => (
+          <Spiral className="absolute right-[3%] top-[44%] w-10" anim="spin" duration={26} color="#FFBD59" />
+          <Dots className="absolute bottom-[1%] left-[44%] w-14" color="#79CBEA" />
+          {aboutPhoto ? (
+            <li className="absolute left-1/2 top-[7%] h-[84%] -translate-x-1/2" style={{ aspectRatio: photoAspect(aboutPhoto) }}>
+              <m.div variants={popIn} className="relative h-full w-full -rotate-2">
+                <FramedPhoto photo={aboutPhoto} alt={photoAlt} frame="frame-arch" accent="#FFE8E2" tape="#79CBEA" sizes="(min-width: 1024px) 34vw, 1px" />
+                <Rainbow className="absolute -top-[7%] left-[10%] w-20" anim="bob" duration={7} />
+              </m.div>
+            </li>
+          ) : (
+            <Rainbow className="absolute left-[40%] top-[40%] w-24" anim="bob" duration={7} />
+          )}
+          {THEMES.map((theme, i) => {
+            const pos = DESKTOP_POS[i];
+            return (
             <m.li
               key={theme.key}
               variants={popIn}
-              className="absolute"
-              style={{ left: DESKTOP_POS[i].left, top: DESKTOP_POS[i].top, width: DESKTOP_POS[i].size, height: DESKTOP_POS[i].size }}
+              className="absolute z-10"
+              style={{ left: pos.left, right: pos.right, top: pos.top, bottom: pos.bottom, width: pos.size, height: pos.size }}
             >
-              <ThemeBubble theme={theme} label={t.about.themes[theme.key]} delay={DESKTOP_POS[i].delay} />
+              <ThemeBubble theme={theme} label={t.about.themes[theme.key]} delay={pos.delay} />
             </m.li>
-          ))}
+            );
+          })}
         </m.ul>
+
+        {/* Mobile: фото с естественными пропорциями */}
+        {aboutPhoto ? (
+          <m.div
+            variants={popIn}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-40px" }}
+            className="relative mx-auto w-[min(100%,420px)] -rotate-1 pr-2 lg:hidden"
+          >
+            <div style={{ aspectRatio: photoAspect(aboutPhoto) }}>
+              <FramedPhoto photo={aboutPhoto} alt={photoAlt} frame="frame-arch" accent="#FFE8E2" tape="#79CBEA" sizes="(min-width: 1024px) 1px, 92vw" />
+            </div>
+          </m.div>
+        ) : null}
 
         {/* Mobile: компактная сетка «пузырей» */}
         <m.ul

@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { Camera, Clock, Languages, UsersRound, Utensils, Baby } from "lucide-react";
+import { Clock, Languages, UsersRound, Utensils, Baby } from "lucide-react";
 import type { MouseEvent } from "react";
 import { site } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -11,7 +11,10 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { ease, fadeUp, popIn, stagger } from "@/components/ui/motion";
 import { Cloud, Dots, PaperPlane, Pencil, Rainbow, Sparkle, Spiral, Star, Sun, Drop } from "@/components/decor/Decor";
 import { Wave } from "@/components/decor/Wave";
-import { withBasePath } from "@/lib/asset";
+import { findGalleryPhoto } from "@/data/gallery";
+import { Photo } from "@/components/gallery/Photo";
+
+const heroPhoto = findGalleryPhoto(site.heroPhoto);
 
 const FACTS = [
   { key: "groups", Icon: UsersRound, bg: "#E4F5FB", fg: "#1C6E91", radius: "46% 54% 52% 48% / 58% 44% 56% 42%", rot: -2 },
@@ -129,9 +132,9 @@ function HeroTitle({ title }: { title: string }) {
 }
 
 function HeroPhoto() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
-    <div className="hero-photo relative mx-auto aspect-square">
+    <div className="hero-photo relative mx-auto aspect-[4/3]">
       {/* задний цветной слой */}
       <m.div
         aria-hidden
@@ -154,16 +157,29 @@ function HeroPhoto() {
         transition={{ duration: 0.9, delay: 0.3, times: [0, 0.2, 0.7, 1], ease }}
         className="frame-blob absolute inset-[9%] overflow-hidden bg-white"
       >
-        {site.heroPhoto ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={withBasePath(site.heroPhoto)} alt={t.hero.photoAlt} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
-        ) : (
-          <PhotoPlaceholder label={t.hero.photoPlaceholder} />
-        )}
+        {heroPhoto ? (
+          <Photo
+            photo={heroPhoto}
+            alt={heroPhoto.alt?.[lang] || t.hero.photoAlt}
+            sizes="(min-width: 1024px) 44vw, 90vw"
+            loading="eager"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        ) : null}
       </m.div>
-      {/* пунктирный контур */}
-      <svg aria-hidden viewBox="0 0 100 100" className="anim-spin pointer-events-none absolute inset-[1%] h-[98%] w-[98%]" style={{ animationDuration: "90s" }}>
-        <path d="M54 2C79 4 99 23 98 51 97 79 76 99 48 98 21 97 2 77 3 49 4 22 27 0 54 2Z" fill="none" stroke="#8278DF" strokeWidth=".6" strokeDasharray="1.5 2.5" strokeLinecap="round" />
+      {/* пунктирный контур: «бегущий» пунктир вместо вращения — рамка не квадратная */}
+      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-[1%] h-[98%] w-[98%]">
+        <path
+          d="M54 2C79 4 99 23 98 51 97 79 76 99 48 98 21 97 2 77 3 49 4 22 27 0 54 2Z"
+          fill="none"
+          stroke="#8278DF"
+          strokeWidth="2.5"
+          strokeDasharray="5 8"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          className="anim-dash"
+        />
       </svg>
 
       {/* Орбита фигурок */}
@@ -182,23 +198,6 @@ function HeroPhoto() {
       >
         <PaperPlane className="anim-bob w-full" />
       </m.div>
-    </div>
-  );
-}
-
-export function PhotoPlaceholder({ label, compact = false }: { label: string; compact?: boolean }) {
-  return (
-    <div role="img" aria-label={label} className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-sky-soft via-white to-sun-soft text-center">
-      <svg aria-hidden viewBox="0 0 200 120" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-1/2 w-full">
-        <path d="M0 80C40 55 70 60 100 72s70 8 100-10v58H0Z" fill="#CDEBC4" />
-        <path d="M0 98c50-20 90-16 130-4s50 8 70 2v24H0Z" fill="#B3DFA8" />
-      </svg>
-      <Cloud className="absolute left-[12%] top-[16%] w-[26%]" anim="drift" duration={18} />
-      <Cloud className="absolute right-[10%] top-[30%] w-[18%]" anim="drift" duration={24} delay={2} />
-      <span className={`relative grid place-items-center rounded-full bg-white/90 text-grape-deep shadow-[0_6px_0_rgba(130,120,223,.25)] ${compact ? "h-11 w-11" : "h-16 w-16"}`}>
-        <Camera size={compact ? 20 : 28} aria-hidden />
-      </span>
-      <span className={`relative mt-3 max-w-[78%] rounded-full bg-white/85 px-3 py-1 font-extrabold text-ink-soft ${compact ? "text-xs" : "text-sm"}`}>{label}</span>
     </div>
   );
 }

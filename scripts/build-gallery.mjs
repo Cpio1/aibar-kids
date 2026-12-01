@@ -3,7 +3,7 @@
  *
  * 1. Сканирует public/images/gallery/ (jpg, jpeg, png, webp, avif).
  * 2. Если доступен sharp — создаёт оптимизированные WebP-копии
- *    (640 / 1280 / 1920 px) в public/images/gallery/_optimized/.
+ *    (480 / 960 / 1440 px) в public/images/gallery/_optimized/.
  * 3. Записывает src/data/gallery-manifest.json, который читает компонент галереи.
  *
  * Подписи (alt) можно задать в public/images/gallery/captions.json:
@@ -20,7 +20,7 @@ const galleryDir = path.join(root, "public", "images", "gallery");
 const optimizedDir = path.join(galleryDir, "_optimized");
 const manifestPath = path.join(root, "src", "data", "gallery-manifest.json");
 const publicBase = "/images/gallery";
-const WIDTHS = [640, 1280, 1920];
+const WIDTHS = [480, 960, 1440];
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
 let sharp = null;
@@ -88,7 +88,7 @@ async function main() {
         const srcStat = await fs.stat(abs);
         const outStat = await fs.stat(outAbs).catch(() => null);
         if (!outStat || outStat.mtimeMs < srcStat.mtimeMs) {
-          await sharp(abs, { failOn: "none" }).rotate().resize({ width }).webp({ quality: 78 }).toFile(outAbs);
+          await sharp(abs, { failOn: "none" }).rotate().resize({ width }).webp({ quality: 72, effort: 6, smartSubsample: true }).toFile(outAbs);
         }
         const url = `${publicBase}/_optimized/${outName}`;
         if (!srcSet.some((s) => s.endsWith(` ${width}w`))) srcSet.push(`${url} ${width}w`);
